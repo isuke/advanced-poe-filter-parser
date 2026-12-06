@@ -21,12 +21,11 @@
     "src"
   ],
   "devDependencies": {
-    "ava": "6.0.1",
-    "eslint": "8.56.0",
-    "eslint-config-prettier": "9.1.0",
+    "ava": "8.6.0",
+    "eslint": "8.57.1",
+    "eslint-config-prettier": "10.1.9",
     "outdent": "0.8.0",
-    "peggy": "3.0.2",
-    "prettier": "3.1.1",
-    "sinon": "17.0.1"
+    "peggy": "5.1.1",
+    "prettier": "3.10.2"
   }
 }

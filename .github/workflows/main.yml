@@ -8,7 +8,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: ["20", "26"]
+        node-version: ["22", "24", "26"]
 
     env:
       MISE_NODE_VERSION: ${{ matrix.node-version }}
