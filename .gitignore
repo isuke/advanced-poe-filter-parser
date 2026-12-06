@@ -5,3 +5,7 @@ node_modules/
 lib/*
 !lib/parser.d.ts
 !/**/.keep
+
+# APM dependencies
+apm_modules/
+.claude
