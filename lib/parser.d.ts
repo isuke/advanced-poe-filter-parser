@@ -2,8 +2,8 @@ type Activity = "Show" | "Hide" | "Unset" | "Ignore"
 
 type BranchType = "Fork" | "Mixin"
 
-type MatchOperator = "==" | "="
-type NumOperator = "<=" | ">=" | "<" | ">" | "="
+type MatchOperator = "!=" | "==" | "!" | "="
+type NumOperator = "<=" | ">=" | "!=" | "<" | ">" | "!" | "="
 
 type Rarity = "Normal" | "Magic" | "Rare" | "Unique"
 type Influence = "Shaper" | "Elder" | "Crusader" | "Hunter" | "Redeemer" | "Warlord" | "None"
@@ -101,7 +101,23 @@ type AdvancedBlock = {
     ItemLevel?: { ope: NumOperator; val: number }
     AreaLevel?: { ope: NumOperator; val: number }
     GemLevel?: { ope: NumOperator; val: number }
-    TransfiguredGem?: boolean
+    TransfiguredGem?: boolean | { ope: MatchOperator; vals: string[] }
+    AlternateQuality?: boolean
+    AlwaysShow?: boolean
+    ElderItem?: boolean
+    Exceptional?: boolean
+    Fated?: boolean
+    Foulborn?: boolean
+    HasVaalUniqueMod?: boolean
+    Imbued?: boolean
+    IsVaalUnique?: boolean
+    MemoryStrands?: { ope: NumOperator; val: number }
+    MirageMap?: boolean
+    ShaperItem?: boolean
+    TwiceCorrupted?: boolean
+    UnidentifiedItemTier?: { ope: NumOperator; val: number }
+    Vestigial?: boolean
+    ZanaMemory?: boolean
     StackSize?: { ope: NumOperator; val: number }
     MapTier?: { ope: NumOperator; val: number }
     WaystoneTier?: { ope: NumOperator; val: number }

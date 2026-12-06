@@ -88,6 +88,22 @@ condition =
   / conditionAreaLevel
   / conditionGemLevel
   / conditionTransfiguredGem
+  / conditionAlternateQuality
+  / conditionAlwaysShow
+  / conditionElderItem
+  / conditionExceptional
+  / conditionFated
+  / conditionFoulborn
+  / conditionHasVaalUniqueMod
+  / conditionImbued
+  / conditionIsVaalUnique
+  / conditionMemoryStrands
+  / conditionMirageMap
+  / conditionShaperItem
+  / conditionTwiceCorrupted
+  / conditionUnidentifiedItemTier
+  / conditionVestigial
+  / conditionZanaMemory
   / conditionStackSize
   / conditionMapTier
   / conditionWaystoneTier
@@ -134,7 +150,23 @@ conditionDropLevel              = attr:'DropLevel'              __ val:condition
 conditionItemLevel              = attr:'ItemLevel'              __ val:conditionValueNumber          { return { lineType: 'condition', attr, val} }
 conditionAreaLevel              = attr:'AreaLevel'              __ val:conditionValueNumber          { return { lineType: 'condition', attr, val} }
 conditionGemLevel               = attr:'GemLevel'               __ val:conditionValueNumber          { return { lineType: 'condition', attr, val} }
-conditionTransfiguredGem        = attr:'TransfiguredGem'        __ val:conditionValueBoolean         { return { lineType: 'condition', attr, val} }
+conditionTransfiguredGem        = attr:'TransfiguredGem'        __ val:(conditionValueBoolean / conditionValueArray) { return { lineType: 'condition', attr, val} }
+conditionAlternateQuality       = attr:'AlternateQuality'       __ val:conditionValueBoolean         { return { lineType: 'condition', attr, val} }
+conditionAlwaysShow             = attr:'AlwaysShow'             __ val:conditionValueBoolean         { return { lineType: 'condition', attr, val} }
+conditionElderItem               = attr:'ElderItem'               __ val:conditionValueBoolean         { return { lineType: 'condition', attr, val} }
+conditionExceptional            = attr:'Exceptional'            __ val:conditionValueBoolean         { return { lineType: 'condition', attr, val} }
+conditionFated                  = attr:'Fated'                  __ val:conditionValueBoolean         { return { lineType: 'condition', attr, val} }
+conditionFoulborn               = attr:'Foulborn'               __ val:conditionValueBoolean         { return { lineType: 'condition', attr, val} }
+conditionHasVaalUniqueMod       = attr:'HasVaalUniqueMod'       __ val:conditionValueBoolean         { return { lineType: 'condition', attr, val} }
+conditionImbued                 = attr:'Imbued'                 __ val:conditionValueBoolean         { return { lineType: 'condition', attr, val} }
+conditionIsVaalUnique           = attr:'IsVaalUnique'           __ val:conditionValueBoolean         { return { lineType: 'condition', attr, val} }
+conditionMemoryStrands          = attr:'MemoryStrands'          __ val:conditionValueNumber          { return { lineType: 'condition', attr, val} }
+conditionMirageMap              = attr:'MirageMap'              __ val:conditionValueBoolean         { return { lineType: 'condition', attr, val} }
+conditionShaperItem             = attr:'ShaperItem'             __ val:conditionValueBoolean         { return { lineType: 'condition', attr, val} }
+conditionTwiceCorrupted         = attr:'TwiceCorrupted'         __ val:conditionValueBoolean         { return { lineType: 'condition', attr, val} }
+conditionUnidentifiedItemTier   = attr:'UnidentifiedItemTier'   __ val:conditionValueNumber          { return { lineType: 'condition', attr, val} }
+conditionVestigial              = attr:'Vestigial'              __ val:conditionValueBoolean         { return { lineType: 'condition', attr, val} }
+conditionZanaMemory             = attr:'ZanaMemory'             __ val:conditionValueBoolean         { return { lineType: 'condition', attr, val} }
 conditionStackSize              = attr:'StackSize'              __ val:conditionValueNumber          { return { lineType: 'condition', attr, val} }
 conditionMapTier                = attr:'MapTier'                __ val:conditionValueNumber          { return { lineType: 'condition', attr, val} }
 conditionWaystoneTier           = attr:'WaystoneTier'           __ val:conditionValueNumber          { return { lineType: 'condition', attr, val} }
@@ -277,8 +309,8 @@ actionValuePlayEffect = color:playEffectColor temp:(__ 'Temp')? { return temp ? 
 //
 names = name0:string names:(__ string)* { return [name0].concat(names.map((n) => n[1])) }
 color = r:rgbaNum __ g:rgbaNum __ b:rgbaNum alpha:(__ rgbaNum)? { return { rgb: { r, g, b }, alpha: alpha ? alpha[1] : 255 } }
-numOperator = '<=' / '>=' / '<' / '>' / '='
-matchOperator = '==' / '='
+numOperator = '<=' / '>=' / '!=' / '<' / '>' / '!' / '='
+matchOperator = '!=' / '==' / '!' / '='
 rarity = 'Normal' / 'Magic' / 'Rare' / 'Unique'
 socketType = 'R' / 'G' / 'B' / 'W' / 'A' / 'D'
 socketTypes = vals:socketType|0..6| {
