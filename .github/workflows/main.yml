@@ -25,8 +25,8 @@ jobs:
           key: ${{ runner.os }}-pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: ${{ runner.os }}-pnpm-store-
       - run: pnpm install
-      - run: pnpm run build
-      - run: pnpm run test
+      - run: mise run build
+      - run: mise run test
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -41,4 +41,4 @@ jobs:
           key: ${{ runner.os }}-pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: ${{ runner.os }}-pnpm-store-
       - run: pnpm install
-      - run: pnpm run lint
+      - run: mise run lint

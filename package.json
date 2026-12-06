@@ -20,17 +20,6 @@
     "lib",
     "src"
   ],
-  "scripts": {
-    "lint": "eslint test/**/*.js",
-    "lint:fix": "eslint --fix test/**/*.js",
-    "prettier": "prettier --write --log-level=warn '**/*.js'",
-    "test": "ava --verbose",
-    "build:c": "peggy -o lib/parser.cjs src/advanced-poe-filter.pegjs --format=commonjs",
-    "build:m": "peggy -o lib/parser.mjs src/advanced-poe-filter.pegjs --format=es",
-    "build": "pnpm run --silent build:c && pnpm run --silent build:m",
-    "predeploy": "pnpm run build",
-    "deploy": "pnpm publish"
-  },
   "devDependencies": {
     "ava": "6.0.1",
     "eslint": "8.56.0",

@@ -1,3 +1,31 @@
 [tools]
 node = "26.14.0"
 pnpm = "10.34.9"
+
+[env]
+_.path = ["./node_modules/.bin"]
+
+[tasks.lint]
+run = "eslint test/**/*.js"
+
+[tasks."lint:fix"]
+run = "eslint --fix test/**/*.js"
+
+[tasks.prettier]
+run = "prettier --write --log-level=warn '**/*.js'"
+
+[tasks.test]
+run = "ava --verbose"
+
+[tasks."build:c"]
+run = "peggy -o lib/parser.cjs src/advanced-poe-filter.pegjs --format=commonjs"
+
+[tasks."build:m"]
+run = "peggy -o lib/parser.mjs src/advanced-poe-filter.pegjs --format=es"
+
+[tasks.build]
+depends = ["build:c", "build:m"]
+
+[tasks.deploy]
+depends = ["build"]
+run = "pnpm publish"
