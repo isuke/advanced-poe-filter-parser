@@ -727,6 +727,58 @@ Show "Map Section"
   t.like(result, expected)
 })
 
+test("parse : new keywords and negation operators", (t) => {
+  const script = outdent`
+Show "New keywords"
+    AlternateQuality True
+    AlwaysShow False
+    ElderItem True
+    Exceptional True
+    Fated True
+    Foulborn True
+    HasVaalUniqueMod False
+    Imbued True
+    IsVaalUnique False
+    MemoryStrands >= 90
+    MirageMap True
+    ShaperItem False
+    TwiceCorrupted True
+    UnidentifiedItemTier != 0
+    Vestigial True
+    ZanaMemory True
+    TransfiguredGem "Leap Slam"
+    MapTier ! 16
+    Class != "Currency"
+Show "Transfigured gem boolean"
+    TransfiguredGem True
+`
+
+  const [block, transfiguredGemBlock] = parse(`${script}\n`)
+
+  t.deepEqual(block.conditions, {
+    AlternateQuality: true,
+    AlwaysShow: false,
+    ElderItem: true,
+    Exceptional: true,
+    Fated: true,
+    Foulborn: true,
+    HasVaalUniqueMod: false,
+    Imbued: true,
+    IsVaalUnique: false,
+    MemoryStrands: { ope: ">=", val: 90 },
+    MirageMap: true,
+    ShaperItem: false,
+    TwiceCorrupted: true,
+    UnidentifiedItemTier: { ope: "!=", val: 0 },
+    Vestigial: true,
+    ZanaMemory: true,
+    TransfiguredGem: { ope: "=", vals: ["Leap Slam"] },
+    MapTier: { ope: "!", val: 16 },
+    Class: { ope: "!=", vals: ["Currency"] },
+  })
+  t.deepEqual(transfiguredGemBlock.conditions, { TransfiguredGem: true })
+})
+
 test("parse : nested mixin", (t) => {
   const script = outdent`
 Show "Map Section"
