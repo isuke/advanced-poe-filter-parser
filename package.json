@@ -21,9 +21,11 @@
     "src"
   ],
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "ava": "8.6.0",
-    "eslint": "8.57.1",
+    "eslint": "10.16.0",
     "eslint-config-prettier": "10.1.9",
+    "globals": "17.15.0",
     "outdent": "0.8.0",
     "peggy": "5.1.1",
     "prettier": "3.10.2"
