@@ -1,7 +1,7 @@
 {
   "name": "advanced-poe-filter-parser",
   "version": "0.9.12",
-  "packageManager": "pnpm@10.34.9",
+  "packageManager": "pnpm@12.26.0",
   "keywords": [
     "path-of-exile",
     "filter-of-kalandra",
