@@ -12,6 +12,13 @@
   "main": "lib/parser.cjs",
   "module": "lib/parser.mjs",
   "types": "lib/parser.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/parser.d.ts",
+      "import": "./lib/parser.mjs",
+      "require": "./lib/parser.cjs"
+    }
+  },
   "author": "isuke <isuke770@gmail.com>",
   "license": "MIT",
   "private": false,
