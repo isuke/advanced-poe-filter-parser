@@ -1,4 +1,4 @@
-type Activity = "Show" | "Hide" | "Unset" | "Ignore"
+type Activity = "Show" | "Hide" | "Minimal" | "Unset" | "Ignore"
 
 type BranchType = "Fork" | "Mixin"
 

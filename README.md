@@ -4,6 +4,11 @@ Advanced PoE Filter is used by [Filter of Kalandra](https://filter-of-kalandra.n
 
 ## Usage
 
+For Ruthless filters, a block such as `Minimal "Remaining items"` produces
+`activity: "Minimal"`. Like `Hide`, it can have conditions and actions or
+be an empty fallback block.
+
+
 ```js
 import { parse, SyntaxError } from "advanced-poe-filter-parser"
 

@@ -880,3 +880,16 @@ Show "Map Section"
 
   t.like(result, expected)
 })
+
+test("parse : Minimal blocks in Ruthless filters", (t) => {
+  const script = ['Minimal "Low tier"', '    Class "Maps"', "    MapTier <= 4", "    SetFontSize 20", "", 'Minimal "Remaining items"', ""].join("\n")
+
+  const [filtered, fallback] = parse(script)
+  t.is(filtered.activity, "Minimal")
+  t.is(filtered.name, "Low tier")
+  t.deepEqual(filtered.conditions.MapTier, { ope: "<=", val: 4 })
+  t.is(filtered.actions.SetFontSize, 20)
+  t.is(fallback.activity, "Minimal")
+  t.deepEqual(fallback.conditions, {})
+  t.deepEqual(fallback.actions, {})
+})
