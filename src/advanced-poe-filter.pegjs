@@ -28,7 +28,7 @@ section = block:(block / emptyBlock) {
 
 block =
   blankline*
-  activity:('Show' / 'Hide' / 'Unset' / 'Ignore') __ name:string br
+  activity:('Show' / 'Hide' / 'Minimal' / 'Unset' / 'Ignore') __ name:string br
   blankline*
   INDENT
     line0:line
@@ -55,7 +55,7 @@ block =
 
 emptyBlock =
   blankline*
-  activity:('Show' / 'Hide') __ name:string br
+  activity:('Show' / 'Hide' / 'Minimal') __ name:string br
   blankline* {
     return { id: getBlockId(), name, activity, conditions: {}, actions: {}, branches: [], location: location() }
   }
