@@ -166,6 +166,7 @@ type AdvancedBlock = {
     EnableDropSoundIfAlertSound?: boolean
     DisableDropSound?: boolean
     EnableDropSound?: boolean
+    Continue?: boolean
   }
   branches: Branch[]
   location: {
