@@ -89,3 +89,7 @@ const object = parse(script)
   //   },
   // ]
 ```
+
+To keep matching later rules after a `Show` or `Hide` block matches, put
+`Continue` on its own indented line inside the block. The parser sets
+`actions.Continue` to `true` for that block and omits the key otherwise.

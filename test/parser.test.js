@@ -492,6 +492,47 @@ Hide "Remain Section"
   t.like(result, expected)
 })
 
+test("parse : Continue applies only to its block", (t) => {
+  const script = outdent`
+Hide "Low level"
+    ItemLevel < 85
+    Continue
+
+Show "Six sockets"
+    Sockets 6
+    SetFontSize 40
+
+   `
+
+  const [hidden, shown] = parse(script)
+
+  t.deepEqual(hidden.conditions, { ItemLevel: { ope: "<", val: 85 } })
+  t.deepEqual(hidden.actions, { Continue: true })
+  t.deepEqual(shown.actions, { SetFontSize: 40 })
+})
+
+test("parse : Continue in a nested Show block", (t) => {
+  const script = outdent`
+Show "Maps"
+    Class "Maps"
+    Fork "Rarity"
+        Show "Rare"
+            Rarity Rare
+            SetFontSize 40
+            Continue
+
+   `
+
+  const [section] = parse(script)
+
+  t.deepEqual(section.actions, {})
+  t.deepEqual(section.branches[0].blocks[0].actions, { SetFontSize: 40, Continue: true })
+})
+
+test("parse : Continue takes no arguments", (t) => {
+  t.throws(() => parse('Show "Maps"\n    Continue True\n'), { name: "SyntaxError" })
+})
+
 test("parse : single fork", (t) => {
   const script = outdent`
 Show "Map Section"

@@ -245,6 +245,7 @@ action =
   / actionEnableDropSound
   / actionMinimapIcon
   / actionPlayEffect
+  / actionContinue
 
 // Action Attributes
 actionSetBorderColor               = attr:'SetBorderColor'           __ val:actionValueColor       { return { lineType: 'action', attr, val } }
@@ -261,6 +262,7 @@ actionDisableDropSound             = attr:'DisableDropSound'                    
 actionEnableDropSound              = attr:'EnableDropSound'                                        { return { lineType: 'action', attr, val: true } }
 actionMinimapIcon                  = attr:'MinimapIcon'              __ val:actionValueMinimapIcon { return { lineType: 'action', attr, val } }
 actionPlayEffect                   = attr:'PlayEffect'               __ val:actionValuePlayEffect  { return { lineType: 'action', attr, val } }
+actionContinue                     = attr:'Continue'                                               { return { lineType: 'action', attr, val: true } }
 
 // Action Functions
 actionFunctionColor =
